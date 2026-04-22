@@ -1,0 +1,22 @@
+# demo-Pipeline
+name: Quick Pipeline Demo
+
+# 1. เหตุการณ์ (Trigger): สั่งให้ Pipeline นี้ทำงานทุกครั้งที่มีการ 'push' โค้ด
+on: [push] 
+
+jobs:
+  test-job:
+    # 2. เครื่องมือ (Runner): ไปยืมเซิร์ฟเวอร์ Ubuntu ว่างๆ ของ GitHub มารันงานนี้
+    runs-on: ubuntu-latest 
+
+    # 3. ขั้นตอน (Steps): ให้ทำอะไรบ้าง (ทำเรียงจากบนลงล่าง)
+    steps:
+      - name: 💬 พิมพ์ข้อความทักทาย
+        run: echo "Hello GitHub Actions! Pipeline ทำงานแล้ว 🎉"
+        
+      - name: 🔍 แอบดูระบบของเซิร์ฟเวอร์ที่ยืมมารัน
+        run: |
+          echo "กำลังรันงานอยู่ที่ Directory:"
+          pwd
+          echo "เช็คสเปค OS หน่อยซิ:"
+          cat /etc/os-release
